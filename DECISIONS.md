@@ -15,6 +15,7 @@
 - **Why we need an SQL serve** When tickets are created from a user they need to be stored 
 
 ### Use of OrbStack
+
 - **Why we use OrbStack** The SQL server can't run on an macOS, so OrbStack runs it in a container
 
 ### Giving the Blazor project its own address
