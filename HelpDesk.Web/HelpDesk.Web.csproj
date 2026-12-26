@@ -20,4 +20,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\HelpDesk.Core\HelpDesk.Core.csproj" />
+    <ProjectReference Include="..\HelpDesk.Client\HelpDesk.Client.csproj" />
+  </ItemGroup>
+
 </Project>
