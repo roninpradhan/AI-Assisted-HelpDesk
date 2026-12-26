@@ -1,26 +1,27 @@
 # Decisions log
 
-<!-- One entry for each thing you chose, assumed or fixed. Two or three lines, in your own words. -->
-<!-- Never write passwords in this file. It is public. -->
-
 ## Setup
 
 ### .NET version
 
-- **What I chose:**
-- **Why:** <!-- Two versions were available. What made you pick this one? -->
+- **What I chose:**  .NET version 10
+- **Why:** .NET 10 allows for a good starter template and toolkit to build the site. With the starter site, the MVC template provides a registration and login feature, which will later be used for standard users and staff members to access their own screens once logged in, with the standard user getting access to a C# MVC website to manage their own tickets and a staff member having a Blazor screen to access and manage user tickets. Overall, the .NET 10 version was chosen over the newer version as it's been released for longer. Over the past year it's been used for far more real-world applications than version 11, and there is a far greater chance any vulnerabilities have already been found, reported and resolved, which is far less likely with .NET 11.
 
 ### SQL Server version
 
-- **What I chose:**
-- **What happened first:** <!-- What went wrong with the first version you tried? -->
-- **Why this fixed it:**
+- **What I chose:** SQL Server 2022
+- **What happened first:** I originally tried version 2025, which failed ("Exited 133"). I suspect this was due to my Mac's M2 chip being incompatible.
+- **Why this fixed it:** Switched to version 2022 which ran with no issues
+- **Why we need an SQL serve** When tickets are created from a user they need to be stored 
+
+### Use of OrbStack
+- **Why we use OrbStack** The SQL server can't run on an macOS, so OrbStack runs it in a container
 
 ### Giving the Blazor project its own address
 
-- **The problem:** <!-- Which two projects clashed, and over what? -->
-- **What I changed:**
-- **Why it worked:**
+- **The problem:** When I connected my projects, the build failed. The Web and Client (Blazor) projects both had a copy of the same styling file, Bootstrap, at the same address, so .NET couldn't tell which one to use.
+- **What I changed:** I gave the Client project its own address, `/staff`, by adding one line to `HelpDesk.Client.csproj`.
+- **Why it worked:** The two files no longer share an address, so .NET can tell them apart. `/staff` is also where the staff screen will be.
 
 <!-- Copy this for each new entry:
 

@@ -46,7 +46,3 @@
 <!-- Known weaknesses, and what you would do next. -->
 
 -
-
-## How I used AI
-
-<!-- Where it helped, and what you did yourself. -->
