@@ -13,6 +13,7 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<HelpDeskContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<TicketService>();
 
 var app = builder.Build();
 
