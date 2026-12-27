@@ -45,4 +45,17 @@ public class TicketService
         await _db.SaveChangesAsync();
         return ticket.Id;
     }
+
+    // Close a ticket, but only if it belongs to that company
+    public async Task<bool> CloseForCompanyAsync(int ticketId, int companyId)
+    {
+        var ticket = await _db.Tickets
+            .FirstOrDefaultAsync(t => t.Id == ticketId && t.CompanyId == companyId);
+
+        if (ticket is null) return false;
+
+        ticket.Status = TicketStatus.Closed;
+        await _db.SaveChangesAsync();
+        return true;
+    }
 }
