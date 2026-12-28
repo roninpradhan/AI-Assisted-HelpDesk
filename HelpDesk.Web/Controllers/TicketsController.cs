@@ -1,26 +1,31 @@
-using System.Security.Claims;
 using HelpDesk.Core;
 using HelpDesk.Shared;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDesk.Web.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Customer")]
 [AutoValidateAntiforgeryToken]
 public class TicketsController : Controller
 {
-    // For today, everyone is in company 1 (Acme). Tomorrow this comes from the user.
-    private const int CompanyId = 1;
-
     private readonly TicketService _tickets;
+    private readonly UserManager<ApplicationUser> _users;
 
-    public TicketsController(TicketService tickets) => _tickets = tickets;
+    public TicketsController(TicketService tickets, UserManager<ApplicationUser> users)
+    {
+        _tickets = tickets;
+        _users = users;
+    }
 
     // /Tickets : the list
     public async Task<IActionResult> Index()
     {
-        var tickets = await _tickets.GetForCompanyAsync(CompanyId);
+        var user = await _users.GetUserAsync(User);
+        if (user?.CompanyId is not int companyId) return Forbid();
+
+        var tickets = await _tickets.GetForCompanyAsync(companyId);
         return View(tickets);
     }
 
@@ -35,17 +40,21 @@ public class TicketsController : Controller
     [HttpPost]
     public async Task<IActionResult> Create(CreateTicketDto input)
     {
+        var user = await _users.GetUserAsync(User);
+        if (user?.CompanyId is not int companyId) return Forbid();
         if (!ModelState.IsValid) return View(input);
 
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-        await _tickets.CreateAsync(input, CompanyId, userId);
+        await _tickets.CreateAsync(input, companyId, user.Id);
         return RedirectToAction(nameof(Index));
     }
 
     // /Tickets/Details/5 : one ticket
     public async Task<IActionResult> Details(int id)
     {
-        var ticket = await _tickets.GetOneForCompanyAsync(id, CompanyId);
+        var user = await _users.GetUserAsync(User);
+        if (user?.CompanyId is not int companyId) return Forbid();
+
+        var ticket = await _tickets.GetOneForCompanyAsync(id, companyId);
         if (ticket is null) return NotFound();
         return View(ticket);
     }
@@ -54,7 +63,10 @@ public class TicketsController : Controller
     [HttpPost]
     public async Task<IActionResult> Close(int id)
     {
-        var closed = await _tickets.CloseForCompanyAsync(id, CompanyId);
+        var user = await _users.GetUserAsync(User);
+        if (user?.CompanyId is not int companyId) return Forbid();
+
+        var closed = await _tickets.CloseForCompanyAsync(id, companyId);
         if (!closed) return NotFound();
         return RedirectToAction(nameof(Details), new { id });
     }

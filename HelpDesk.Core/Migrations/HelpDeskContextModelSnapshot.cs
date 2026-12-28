@@ -92,6 +92,31 @@ namespace HelpDesk.Core.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("HelpDesk.Core.ApprovedEmail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("ApprovedEmails");
+                });
+
             modelBuilder.Entity("HelpDesk.Core.Company", b =>
                 {
                     b.Property<int>("Id")
@@ -289,6 +314,17 @@ namespace HelpDesk.Core.Migrations
                     b.HasOne("HelpDesk.Core.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId");
+                });
+
+            modelBuilder.Entity("HelpDesk.Core.ApprovedEmail", b =>
+                {
+                    b.HasOne("HelpDesk.Core.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("HelpDesk.Core.Ticket", b =>

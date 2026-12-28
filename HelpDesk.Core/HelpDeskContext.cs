@@ -13,6 +13,7 @@ public class HelpDeskContext : IdentityDbContext<ApplicationUser>
     // The tables
     public DbSet<Company> Companies => Set<Company>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<ApprovedEmail> ApprovedEmails => Set<ApprovedEmail>();
 
     // How the tables link
     protected override void OnModelCreating(ModelBuilder builder)
