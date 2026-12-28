@@ -58,4 +58,25 @@ public class TicketService
         await _db.SaveChangesAsync();
         return true;
     }
+
+    // Staff only: every company's tickets, newest first
+    public async Task<List<TicketDto>> GetAllAsync()
+    {
+        return await _db.Tickets
+            .OrderByDescending(t => t.CreatedAt)
+            .Select(t => new TicketDto(
+                t.Id, t.Title, t.Description, t.Status, t.CreatedAt, t.Company.Name))
+            .ToListAsync();
+    }
+
+    // Staff only: change any ticket's status
+    public async Task<bool> ChangeStatusAsync(int ticketId, TicketStatus status)
+    {
+        var ticket = await _db.Tickets.FirstOrDefaultAsync(t => t.Id == ticketId);
+        if (ticket is null) return false;
+
+        ticket.Status = status;
+        await _db.SaveChangesAsync();
+        return true;
+    }
 }
