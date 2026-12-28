@@ -49,17 +49,3 @@ app.MapRazorPages()
 
 app.Run();
 
-
-
-
-
-
-git add .
-git commit -m "Add roles, approved emails and separate tickets by company" -m "- Customers can only view and manage their own company's tickets [Authorisation]
-- Structure changed so now individual companies have their own ticketing pages technicians can look through rather then independent user tickets,
-this allows members the same company to possibly help one another of things that may have been misunderstood
-- Only approved emails can register, and their company is set from the approved list giving them access to the companies ticketing pages
-- Technicians and customers have separate roles
-- Customers from different companies cant see other companies tickets
-- Test accounts are only created on my own computer, with the password kept out of the code to make sure its working"
-git push
