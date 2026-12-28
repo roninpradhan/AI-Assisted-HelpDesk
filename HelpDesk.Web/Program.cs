@@ -47,4 +47,7 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
+// Send the Blazor staff screen for any address under /staff
+app.MapFallbackToFile("/staff/{*path:nonfile}", "staff/index.html");
+
 app.Run();

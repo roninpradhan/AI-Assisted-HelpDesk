@@ -16,7 +16,7 @@ public class TicketsApiController : ControllerBase
 
     // GET /api/tickets : every company's tickets
     [HttpGet]
-    public async Task<ActionResult<List<TicketDto>>> GetAll()
+    public async Task<ActionResult<List<StaffTicketDto>>> GetAll()
     {
         return await _tickets.GetAllAsync();
     }

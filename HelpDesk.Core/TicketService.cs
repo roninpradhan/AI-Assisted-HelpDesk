@@ -60,12 +60,13 @@ public class TicketService
     }
 
     // Staff only: every company's tickets, newest first
-    public async Task<List<TicketDto>> GetAllAsync()
+    public async Task<List<StaffTicketDto>> GetAllAsync()
     {
         return await _db.Tickets
             .OrderByDescending(t => t.CreatedAt)
-            .Select(t => new TicketDto(
-                t.Id, t.Title, t.Description, t.Status, t.CreatedAt, t.Company.Name))
+            .Select(t => new StaffTicketDto(
+                t.Id, t.Title, t.Description, t.Status, t.CreatedAt,
+                t.Company.Name, t.CreatedBy.Email ?? ""))
             .ToListAsync();
     }
 
