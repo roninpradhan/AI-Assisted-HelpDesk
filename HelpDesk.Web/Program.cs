@@ -17,6 +17,13 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.R
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<TicketService>();
 
+// The AI runs on this computer, through Ollama
+builder.Services.AddHttpClient<AiService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:11434");
+    client.Timeout = TimeSpan.FromMinutes(2);
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

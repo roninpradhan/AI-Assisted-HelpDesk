@@ -37,6 +37,15 @@ public static class SeedData
         await AddUserAsync(users, "anna@acme.test", password, "Customer", acmeId);
         await AddUserAsync(users, "ben@birch.test", password, "Customer", birchId);
         await AddUserAsync(users, "tess@patchit.test", password, "Technician", null);
+
+        // Realistic tickets for testing the AI
+        await AddTicketAsync(db, "Wifi keeps dropping", "Upstairs office, it cuts out every few minutes", "anna@acme.test", acmeId);
+        await AddTicketAsync(db, "No internet", "I can't load any websites since this morning", "anna@acme.test", acmeId);
+        await AddTicketAsync(db, "Video calls freezing", "Everyone on the wireless is having trouble", "anna@acme.test", acmeId);
+        await AddTicketAsync(db, "Paper jam", "The printer near reception says paper jam but I can't see any", "anna@acme.test", acmeId);
+        await AddTicketAsync(db, "Laptop very slow", "Takes ten minutes to start and the fan is loud", "anna@acme.test", acmeId);
+        await AddTicketAsync(db, "Wifi slow in meeting room", "Only in the big meeting room", "ben@birch.test", birchId);
+        await AddTicketAsync(db, "Can't open a spreadsheet", "It says the file is locked by another user", "ben@birch.test", birchId);
     }
 
     // Finds a company, or adds it if it isn't there
@@ -58,6 +67,23 @@ public static class SeedData
         if (await db.ApprovedEmails.AnyAsync(a => a.Email == email)) return;
 
         db.ApprovedEmails.Add(new ApprovedEmail { Email = email, CompanyId = companyId });
+        await db.SaveChangesAsync();
+    }
+
+    // Adds a ticket, unless it's already there
+    private static async Task AddTicketAsync(
+        HelpDeskContext db, string title, string description, string email, int companyId)
+    {
+        if (await db.Tickets.AnyAsync(t => t.Title == title && t.CompanyId == companyId)) return;
+
+        var user = await db.Users.FirstAsync(u => u.Email == email);
+        db.Tickets.Add(new Ticket
+        {
+            Title = title,
+            Description = description,
+            CompanyId = companyId,
+            CreatedById = user.Id
+        });
         await db.SaveChangesAsync();
     }
 

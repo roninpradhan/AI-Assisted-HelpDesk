@@ -1,0 +1,55 @@
+@inject HttpClient Http
+
+<div class="border rounded p-3 bg-light">
+    <strong>PatchBot</strong>
+    <span class="text-muted">Probable causes based on this ticket. Confirm before making changes.</span>
+
+    @if (error is not null)
+    {
+        <p class="text-danger mb-0">@error</p>
+    }
+    else if (ideas is null)
+    {
+        <p class="mb-0">Thinking...</p>
+    }
+    else
+    {
+        <div class="row mt-2">
+            <div class="col">
+                Probable causes
+                <ul class="mb-0">
+                    @foreach (var cause in ideas.Causes)
+                    {
+                        <li>@cause</li>
+                    }
+                </ul>
+            </div>
+            <div class="col">
+                Things to check
+                <ul class="mb-0">
+                    @foreach (var check in ideas.Checks)
+                    {
+                        <li>@check</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int TicketId { get; set; }
+
+    private TicketIdeasDto? ideas;
+    private string? error;
+
+    // Runs once, when the box opens
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await Http.GetAsync($"/api/ai/ideas/{TicketId}");
+        if (response.IsSuccessStatusCode)
+            ideas = await response.Content.ReadFromJsonAsync<TicketIdeasDto>();
+        else
+            error = $"PatchBot couldn't answer ({(int)response.StatusCode}). Is it running?";
+    }
+}

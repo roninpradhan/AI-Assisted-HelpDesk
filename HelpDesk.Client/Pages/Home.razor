@@ -29,7 +29,7 @@ else if (tickets is not null)
 
     <table class="table">
         <thead>
-            <tr><th>Ticket</th><th>Company</th><th>Contact</th><th>Created</th><th>Status</th></tr>
+            <tr><th>Ticket</th><th>Company</th><th>Contact</th><th>Created</th><th>Status</th><th></th></tr>
         </thead>
         <tbody>
         @foreach (var ticket in tickets.Where(t => filter is null || t.Status == filter))
@@ -49,7 +49,16 @@ else if (tickets is not null)
                         }
                     </select>
                 </td>
+                <td>
+                    <button class="btn btn-outline-primary" @onclick="() => ShowIdeas(ticket.Id)">PatchBot</button>
+                </td>
             </tr>
+            @if (ideasFor == ticket.Id)
+            {
+                <tr @key="@($"ideas-{ticket.Id}")">
+                    <td colspan="6"><IdeasBox TicketId="ticket.Id" /></td>
+                </tr>
+            }
         }
         </tbody>
     </table>
@@ -59,6 +68,7 @@ else if (tickets is not null)
     private List<StaffTicketDto>? tickets;
     private TicketStatus? filter;
     private string? error;
+    private int? ideasFor;
 
     // Runs once, when the screen opens
     protected override async Task OnInitializedAsync() => await Load();
@@ -78,6 +88,9 @@ else if (tickets is not null)
             error = $"Could not load tickets ({(int)response.StatusCode}). You need to be logged in as a technician.";
         }
     }
+
+    // Open the PatchBot box under a ticket, or close it if it's already open
+    private void ShowIdeas(int id) => ideasFor = ideasFor == id ? null : id;
 
     // Tell the API about a new status, then get the list again
     private async Task ChangeStatus(int id, TicketStatus status)
