@@ -24,11 +24,14 @@
 - **What I changed:** I gave the Client project its own address, `/staff`, by adding one line to `HelpDesk.Client.csproj`.
 - **Why it worked:** The two files no longer share an address, so .NET can tell them apart. `/staff` is also where the staff screen will be.
 
-<!-- Copy this for each new entry:
+### EF Core
 
-### Title
+- **What I chose:** Entity Framework Core (EF Core) version 10 which came with the .NET 10 website templet
+- **Why:** SQL (Structured Query Language) servers store the data in SQL while the website is written in C#, for them to comminicate with one another the EF core translated between the two languages. 
 
-- **What I chose:**
-- **Why:**
+### SQLite for the tests
 
--->
+- **What I chose:** SQLite, added as a package to the Tests project only
+- **Why:** Smaller then the actual SQL servers for temporary testing and keeping tests away from actual data
+
+
