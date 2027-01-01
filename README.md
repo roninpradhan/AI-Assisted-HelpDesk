@@ -45,6 +45,19 @@ Patch IT's technicians see every company's tickets on one screen, where they can
 3. A customer goes straight to their company's tickets, where they can create a ticket, check its progress or close it.
 4. A technician goes straight to the staff screen, where they can see every company's tickets, change their status and ask PatchBot for help.
 
+## Assumptions
+
+- **Each company gives Patch IT a list of staff emails.** That is how the site knows who can register and which company they belong to.
+- **People at the same company can see and close each other's tickets.** A shared problem, like the wifi being down, then doesn't get reported over and over.
+- **The AI should help, not decide.** It can read tickets and make suggestions, but a technician makes every change.
+
+## Improvements
+
+- Those in the same company can comment on existing tickets based on their experience on a similar issue
+- Improvements in PatchBot that can give technicians more accurate insight or give customers an indication on any solutions before they make a ticket
+- Assigning a ticket to a technician who may be more knowledgeable on the select problem/claims on a ticket
+- Memberships, where a company's subscription plan determines the level of support it receives, including services such as 24/7 on-site technician assistance
+
 ## How to run it
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), [Ollama](https://ollama.com/download), and Docker or [OrbStack](https://orbstack.dev) (on a Mac). Words in capitals, such as `YOUR-PASSWORD`, are for you to replace.
@@ -123,16 +136,3 @@ Open http://localhost:5090 and log in with your `SeedPassword`:
 | `ben@birch.test` | Customer at Birch |
 
 To run the security tests, use `dotnet test`.
-
-## Assumptions
-
-- **Each company gives Patch IT a list of staff emails.** That is how the site knows who can register and which company they belong to.
-- **People at the same company can see and close each other's tickets.** A shared problem, like the wifi being down, then doesn't get reported over and over.
-- **The AI should help, not decide.** It can read tickets and make suggestions, but a technician makes every change.
-
-## Improvements
-
-- Those in the same company can comment on existing tickets based on their experience on a similar issue
-- Improvements in PatchBot that can give technicians more accurate insight or give customers an indication on any solutions before they make a ticket
-- Assigning a ticket to a technician who may be more knowledgeable on the select problem/claims on a ticket
-- Memberships, where a company's subscription plan determines the level of support it receives, including services such as 24/7 on-site technician assistance
