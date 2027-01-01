@@ -1,0 +1,84 @@
+@inject HttpClient Http
+
+<div class="border rounded p-3 mb-4">
+    <strong>Ask PatchBot</strong>
+    <span class="text-muted">It can read the open tickets but can't change them. Check its answers.</span>
+
+    @foreach (var message in messages)
+    {
+        <div class="mt-3">
+            <strong>You:</strong> @message.Question
+            <div class="bg-light rounded p-2 mt-1" style="white-space: pre-wrap">@(message.Answer ?? "Thinking...")</div>
+            @if (message.Tools is not null)
+            {
+                <small class="text-muted">Looked up with MCP: @message.Tools</small>
+            }
+        </div>
+    }
+
+    <form class="d-flex gap-2 mt-3" @onsubmit="() => Ask(question)">
+        <input class="form-control" @bind="question" maxlength="500" aria-label="Your question"
+               placeholder="Ask about the open tickets" />
+        <button type="submit" class="btn btn-primary" disabled="@busy">Ask</button>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        @foreach (var example in examples)
+        {
+            <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@busy"
+                    @onclick="() => Ask(example)">@example</button>
+        }
+    </div>
+</div>
+
+@code {
+    private readonly string[] examples =
+    [
+        "Sort the open tickets from most to least urgent, and say why",
+        "Group the open tickets by kind of problem",
+        "Do any open tickets sound like the same problem?"
+    ];
+
+    private readonly List<Message> messages = [];
+    private string question = "";
+    private bool busy;
+
+    // Send a question to the API and show the answer
+    private async Task Ask(string text)
+    {
+        if (busy || string.IsNullOrWhiteSpace(text)) return;
+
+        busy = true;
+        question = "";
+        var message = new Message { Question = text };
+        messages.Add(message);
+
+        try
+        {
+            var response = await Http.PostAsJsonAsync("/api/ai/chat", new ChatQuestionDto { Question = text });
+            if (response.IsSuccessStatusCode)
+            {
+                var reply = await response.Content.ReadFromJsonAsync<ChatAnswerDto>();
+                message.Answer = reply!.Answer;
+                message.Tools = string.Join(", ", reply.ToolsUsed);
+            }
+            else
+            {
+                message.Answer = $"PatchBot couldn't answer ({(int)response.StatusCode}). Is it running?";
+            }
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
+        {
+            message.Answer = "PatchBot took too long, or the site isn't running.";
+        }
+
+        busy = false;
+    }
+
+    private class Message
+    {
+        public string Question { get; set; } = "";
+        public string? Answer { get; set; }
+        public string? Tools { get; set; }
+    }
+}

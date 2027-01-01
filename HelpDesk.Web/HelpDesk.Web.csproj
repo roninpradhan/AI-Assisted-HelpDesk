@@ -13,11 +13,14 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="all" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
+    <PackageReference Include="ModelContextProtocol" Version="2.*" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\HelpDesk.Core\HelpDesk.Core.csproj" />
     <ProjectReference Include="..\HelpDesk.Client\HelpDesk.Client.csproj" />
+    <!-- Builds the MCP server with the website. The website starts it as its own program -->
+    <ProjectReference Include="..\HelpDesk.Mcp\HelpDesk.Mcp.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

@@ -12,7 +12,7 @@ public class AiService
     public AiService(HttpClient http) => _http = http;
 
     // Ask the AI for possible causes and things to check for one ticket
-    public async Task<TicketIdeasDto> GetIdeasAsync(StaffTicketDto ticket)
+    public async Task<TicketIdeasDto> GetIdeasAsync(TicketDto ticket)
     {
         // What we tell the AI to do
         var instructions =

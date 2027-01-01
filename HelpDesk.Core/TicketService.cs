@@ -80,4 +80,26 @@ public class TicketService
         await _db.SaveChangesAsync();
         return true;
     }
+
+    // For AI tools: up to 20 tickets that aren't closed, without anyone's email
+    public async Task<List<TicketDto>> GetOpenForAiAsync()
+    {
+        return await _db.Tickets
+            .Where(t => t.Status != TicketStatus.Closed)
+            .OrderByDescending(t => t.CreatedAt)
+            .Take(20)
+            .Select(t => new TicketDto(
+                t.Id, t.Title, t.Description, t.Status, t.CreatedAt, t.Company.Name))
+            .ToListAsync();
+    }
+
+    // For AI tools: one ticket, without anyone's email
+    public async Task<TicketDto?> GetOneForAiAsync(int ticketId)
+    {
+        return await _db.Tickets
+            .Where(t => t.Id == ticketId)
+            .Select(t => new TicketDto(
+                t.Id, t.Title, t.Description, t.Status, t.CreatedAt, t.Company.Name))
+            .FirstOrDefaultAsync();
+    }
 }

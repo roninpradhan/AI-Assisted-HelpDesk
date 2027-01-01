@@ -23,6 +23,11 @@ builder.Services.AddHttpClient<AiService>(client =>
     client.BaseAddress = new Uri("http://localhost:11434");
     client.Timeout = TimeSpan.FromMinutes(2);
 });
+builder.Services.AddHttpClient<ChatService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:11434");
+    client.Timeout = TimeSpan.FromMinutes(2);
+});
 
 var app = builder.Build();
 
