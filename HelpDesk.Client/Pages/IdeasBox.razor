@@ -1,22 +1,22 @@
 @inject HttpClient Http
 
-<div class="border rounded p-3 bg-light">
+<div class="patchbot">
     <strong>PatchBot</strong>
     <span class="text-muted">Probable causes based on this ticket. Confirm before making changes.</span>
 
     @if (error is not null)
     {
-        <p class="text-danger mb-0">@error</p>
+        <p class="text-danger mt-2 mb-0">@error</p>
     }
     else if (ideas is null)
     {
-        <p class="mb-0">Thinking...</p>
+        <p class="mt-2 mb-0">Thinking...</p>
     }
     else
     {
         <div class="row mt-2">
             <div class="col">
-                Probable causes
+                <strong>Probable causes</strong>
                 <ul class="mb-0">
                     @foreach (var cause in ideas.Causes)
                     {
@@ -25,7 +25,7 @@
                 </ul>
             </div>
             <div class="col">
-                Things to check
+                <strong>Things to check</strong>
                 <ul class="mb-0">
                     @foreach (var check in ideas.Checks)
                     {

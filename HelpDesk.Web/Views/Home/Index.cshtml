@@ -1,8 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Welcome";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Patch IT</h1>
-    <p>IT support for your company. Log in to create a ticket or check on one.</p>
+<div class="medium">
+    <h1>IT support for your company</h1>
+    <p class="text-muted mt-2">Log in to create a support ticket or check its progress.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary" href="/Identity/Account/Login">Log in</a>
+        <a class="btn btn-outline-secondary" href="/Identity/Account/Register">Register</a>
+    </div>
 </div>

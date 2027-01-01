@@ -1,9 +1,10 @@
 @page "/"
 @inject HttpClient Http
+@inject NavigationManager Nav
 
 <PageTitle>Staff - Patch IT</PageTitle>
 
-<h1>All tickets</h1>
+<h1 class="mb-4">All tickets</h1>
 
 @if (error is not null)
 {
@@ -18,17 +19,18 @@ else if (tickets is not null)
 {
     <ChatBox />
 
-    <label class="mb-3">
-        Show:
+    <label class="d-inline-flex align-items-center gap-2 mb-3">
+        Show
         <select class="form-select" @bind="filter">
             <option value="">All</option>
             @foreach (var status in Enum.GetValues<TicketStatus>())
             {
-                <option value="@status">@status</option>
+                <option value="@status">@status.Label()</option>
             }
         </select>
     </label>
 
+    <div class="table-responsive">
     <table class="table">
         <thead>
             <tr><th>Ticket</th><th>Company</th><th>Contact</th><th>Created</th><th>Status</th><th></th></tr>
@@ -37,17 +39,17 @@ else if (tickets is not null)
         @foreach (var ticket in tickets.Where(t => filter is null || t.Status == filter))
         {
             <tr @key="ticket.Id">
-                <td><strong>@ticket.Title</strong><br />@ticket.Description</td>
+                <td><strong>@ticket.Title</strong><div class="ticket-text">@ticket.Description</div></td>
                 <td>@ticket.CompanyName</td>
                 <td><a href="mailto:@ticket.CreatedByEmail">@ticket.CreatedByEmail</a></td>
-                <td>@ticket.CreatedAt.ToLocalTime().ToString("d MMM yyyy")</td>
+                <td class="nowrap">@ticket.CreatedAt.ToLocalTime().ToString("d MMM yyyy")</td>
                 <td>
-                    <select class="form-select"
+                    <select class="form-select status-select" aria-label="Status of @ticket.Title"
                             @bind:get="ticket.Status"
                             @bind:set="status => ChangeStatus(ticket.Id, status)">
                         @foreach (var status in Enum.GetValues<TicketStatus>())
                         {
-                            <option value="@status">@status</option>
+                            <option value="@status">@status.Label()</option>
                         }
                     </select>
                 </td>
@@ -64,6 +66,7 @@ else if (tickets is not null)
         }
         </tbody>
     </table>
+    </div>
 }
 
 @code {
@@ -83,6 +86,11 @@ else if (tickets is not null)
         {
             tickets = await response.Content.ReadFromJsonAsync<List<StaffTicketDto>>();
             error = null;
+        }
+        else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        {
+            // Not logged in: go to the login page, then come back here
+            Nav.NavigateTo("/Identity/Account/Login?returnUrl=/staff/", forceLoad: true);
         }
         else
         {

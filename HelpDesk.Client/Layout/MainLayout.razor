@@ -1,12 +1,14 @@
 @inherits LayoutComponentBase
 
-<nav class="navbar border-bottom mb-3">
+<header class="site-bar">
     <div class="container">
-        <a class="navbar-brand" href="">Patch IT staff</a>
-        <a href="/">Back to the main site</a>
+        <a class="brand" href="/staff/">Patch IT</a>
+        <form method="post" action="/logout">
+            <button type="submit">Log out</button>
+        </form>
     </div>
-</nav>
+</header>
 
-<main class="container">
+<main class="container pb-5">
     @Body
 </main>

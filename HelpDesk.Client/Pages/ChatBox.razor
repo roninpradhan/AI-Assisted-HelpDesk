@@ -1,20 +1,22 @@
 @inject HttpClient Http
 
-<div class="border rounded p-3 mb-4">
+<div class="patchbot mb-5">
     <strong>Ask PatchBot</strong>
     <span class="text-muted">It can read the open tickets but can't change them. Check its answers.</span>
 
+    <div class="chat-history" aria-live="polite">
     @foreach (var message in messages)
     {
         <div class="mt-3">
             <strong>You:</strong> @message.Question
-            <div class="bg-light rounded p-2 mt-1" style="white-space: pre-wrap">@(message.Answer ?? "Thinking...")</div>
+            <div class="chat-answer">@(message.Answer ?? "Thinking...")</div>
             @if (message.Tools is not null)
             {
                 <small class="text-muted">Looked up with MCP: @message.Tools</small>
             }
         </div>
     }
+    </div>
 
     <form class="d-flex gap-2 mt-3" @onsubmit="() => Ask(question)">
         <input class="form-control" @bind="question" maxlength="500" aria-label="Your question"
