@@ -34,4 +34,14 @@
 - **What I chose:** SQLite, added as a package to the Tests project only
 - **Why:** Smaller then the actual SQL servers for temporary testing and keeping tests away from actual data
 
+### Llama 3.2 through Ollama
+
+- **What I chose:** Llama 3.2, a free AI model that runs on my own computer through Ollama
+- **Why:** It is free, and ticket information stays on my computer instead of being sent to another company, also a basic AI for the application itll be used for 
+
+### MCP server
+
+- **What I chose:** An MCP server with two tools, which list the open tickets and look up one ticket
+- **Why:** The AI can only use the tools it is given, so it can read tickets but can't change them
+
 
