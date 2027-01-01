@@ -132,7 +132,7 @@ Open http://localhost:5090 and log in with your `SeedPassword`:
 | Email | Who they are |
 | --- | --- |
 | `tess@patchit.test` | Technician |
-| `anna@acme.test` | Customer at Acme |
-| `ben@birch.test` | Customer at Birch |
+| `anna@acme.test` | Customer at Company1 |
+| `ben@birch.test` | Customer at Company2 |
 
 To run the security tests, use `dotnet test`.
